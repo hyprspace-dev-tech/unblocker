@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It’s here: the new unblocker</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#b9cdea; --ink:#14213d; --card:#f7f9fd; --accent:#f4c95d; color-scheme:light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b2845; --ink:#eef2fb; --card:#26365c; color-scheme:dark; }
+  }
+  * { box-sizing:border-box; margin:0; }
+  body {
+    min-height:100vh; display:grid; place-items:center; padding:24px;
+    background:var(--bg); color:var(--ink);
+    font-family:"Bricolage Grotesque", system-ui, sans-serif;
+  }
+  main {
+    width:min(960px,100%); display:grid; grid-template-columns:1.4fr 1fr;
+    gap:40px; align-items:center;
+  }
+  h1 { font-size:clamp(3rem,9vw,6.5rem); font-weight:800; line-height:.95; letter-spacing:-.03em; }
+  p { font-size:1.2rem; line-height:1.5; max-width:34ch; margin:24px 0 32px; }
+  a {
+    display:inline-block; padding:16px 28px; border-radius:14px;
+    background:var(--accent); color:#14213d; font-weight:800; text-decoration:none;
+    box-shadow:0 6px 0 #14213d; transition:transform .1s, box-shadow .1s;
+  }
+  a:hover { transform:translateY(2px); box-shadow:0 4px 0 #14213d; }
+  a:active { transform:translateY(6px); box-shadow:0 0 0 #14213d; }
+  a:focus-visible { outline:3px solid var(--ink); outline-offset:6px; }
+
+  .lock { position:relative; width:220px; height:290px; justify-self:center; }
+  .shackle {
+    position:absolute; left:40px; top:30px; width:140px; height:150px;
+    border:26px solid var(--ink); border-bottom:0; border-radius:80px 80px 0 0;
+    transform-origin:127px 100%;
+    animation:unlock 1s .5s cubic-bezier(.3,1.6,.5,1) forwards;
+  }
+  .body {
+    position:absolute; bottom:0; width:220px; height:165px;
+    background:var(--card); border-radius:32px; border:6px solid var(--ink);
+  }
+  .body::before, .body::after {
+    content:""; position:absolute; left:50%; transform:translateX(-50%); background:var(--ink);
+  }
+  .body::before { top:42px; width:36px; height:36px; border-radius:50%; }
+  .body::after { top:68px; width:16px; height:42px; border-radius:8px; }
+  @keyframes unlock { to { transform:translateY(-28px) rotate(28deg); } }
+
+  @media (max-width:700px) {
+    main { grid-template-columns:1fr; }
+    .lock { order:-1; justify-self:start; zoom:.7; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shackle { animation-duration:.01s; animation-delay:0s; }
+  }
+
+  body { overflow-x:hidden; isolation:isolate; }
+  body::before, body::after {
+    content:""; position:fixed; z-index:-1; left:-20vw; width:140vw; height:46vh; border-radius:50% 50% 0 0;
+  }
+  body::before { bottom:-22vh; background:#8fabd8; transform:rotate(-4deg); }
+  body::after { bottom:-30vh; background:#6f8fc4; transform:rotate(5deg); }
+  @media (prefers-color-scheme: dark) {
+    body::before { background:#223254; }
+    body::after { background:#2c4270; }
+  }
+  .lock {
+    border:0; padding:0; background:none; cursor:pointer; color:inherit;
+    animation:float 5s ease-in-out infinite;
+  }
+  .lock:focus-visible { outline:3px solid var(--ink); outline-offset:8px; border-radius:24px; }
+  .shackle, .body, .body::before, .body::after { display:block; }
+  .shackle { animation:none; transition:transform .6s cubic-bezier(.3,1.6,.5,1); }
+  .body { transition:background .3s; }
+  .open .shackle { transform:translateY(-28px) rotate(28deg); }
+  .open .body { background:var(--accent); }
+  @keyframes float { 50% { translate:0 -12px; } }
+  section { animation:rise .8s ease-out both; }
+  @keyframes rise { from { opacity:0; translate:0 18px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lock, section { animation:none; }
+    .shackle { transition:none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>It’s here.<br>The new unblocker.</h1>
+  </section>
+  <button class="lock" type="button" aria-label="Lock or unlock the padlock" aria-pressed="false">
+    <span class="shackle"></span>
+    <span class="body"></span>
+  </button>
+</main>
+<script>
+  const lock = document.querySelector('.lock');
+  const toggle = () => lock.setAttribute('aria-pressed', lock.classList.toggle('open'));
+  lock.addEventListener('click', toggle);
+  setTimeout(toggle, 900);
+</script>
+</body>
+</html>
